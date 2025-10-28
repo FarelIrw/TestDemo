@@ -1,26 +1,22 @@
 # LaundryApp – CLI Laundry Kiloan (Java)
 
-Aplikasi konsol sederhana untuk mencatat order laundry kiloan, menampilkan total biaya, dan memisahkan aturan harga melalui *strategy* `PricingPolicy`.
-
-## Fitur
-- Tambah order: nama, berat (kg), ekspres, member
-- Tampilkan daftar order + total rupiah
-- Arsitektur rapi: UI terpisah dari logika harga (OOP + refactoring)
+Aplikasi konsol untuk mencatat order laundry kiloan. Versi **1.1** menambah:
+- ID otomatis, tanggal buat, dan **status** (PENDING/COMPLETED)
+- **Cari**, **hapus**, **tandai selesai**
+- **Sortir** (nama/berat/total)
+- **Ringkasan** metrik (jumlah order, selesai, total pendapatan)
+- **Ekspor/Impor CSV**
+- Validasi input yang lebih aman
 
 ## Struktur Kode
 - `LaundryApp` – UI & loop menu
-- `Order` – model immutable untuk satu order (Parameter Object)
+- `Order` – model immutable + status & timestamp (Parameter Object)
+- `OrderStatus` – enum status order
 - `PricingPolicy` – kontrak strategi harga
-- `StandardLaundryPricing` – aturan harga standar (konstanta harga & diskon)
+- `StandardLaundryPricing` – aturan harga standar
+- `CsvIO` – utilitas ekspor/impor CSV
 
 ## Menjalankan
-Kompilasi & jalankan dari root proyek (sesuaikan path sumber jika berbeda):
-
 ```bash
-# opsi A: struktur sederhana (satu file)
 javac Modul2/Tugas3/LaundryApp.java
 java Modul2.Tugas3.LaundryApp
-
-# opsi B: jika memakai folder src/
-# javac -d out $(find src -name "*.java")
-# java -cp out Modul2.Tugas3.LaundryApp
